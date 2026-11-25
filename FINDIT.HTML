@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="id">
+    <!-- Menghubungkan CSS -->
+
+    <link rel="stylesheet" href="FINDIT.css">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FINDIT - Lost and Found</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<!-- ================= BERANDA ================= -->
+
+<div id="website">
+
+    <header>
+        <div class="logo">◉ FIND<span>IT</span></div>
+
+        <nav>
+            <button onclick="showPage('home')" class="active">Beranda</button>
+            <button onclick="showPage('catalog')">Katalog</button>
+            <button onclick="showPage('report')">Lapor Barang</button>
+            <button onclick="showPage('faq')">FAQ</button>
+        </nav>
+
+        <button class="login" onclick="openAdmin()">Login Admin</button>
+    </header>
+
+    <!-- BERANDA -->
+    <section id="home" class="page">
+
+        <div class="hero">
+            <h1>Barang hilang di event?<br>
+                Temukan di FINDIT!</h1>
+
+            <p>Jangan khawatir, temukan barangmu melalui FINDIT.</p>
+
+            <button class="primary" onclick="showPage('report')">
+                Laporkan Barang Hilang
+            </button>
+
+            <button class="secondary" onclick="showPage('catalog')">
+                Cari Barang Temuan
+            </button>
+        </div>
+
+        <div class="process">
+
+            <div>📄 <b>Laporkan</b></div>
+            <span>→</span>
+            <div>🛡️ <b>Verifikasi</b></div>
+            <span>→</span>
+            <div>◆ <b>Claim</b></div>
+            <span>→</span>
+            <div>👜 <b>Ambil</b></div>
+
+        </div>
+
+        <div class="faq-preview">
+            <h2>FAQ</h2>
+
+            <div class="faq-grid">
+                <p>▪ Cara ambil barang?</p>
+                <p>▪ Berapa lama verifikasinya?</p>
+                <p>▪ Ambil barangnya di mana?</p>
+                <p>▪ Kena biaya ga?</p>
+                <p>▪ Bagaimana jika barang yang diambil ternyata salah?</p>
+            </div>
+        </div>
+
+    </section>
+
+
+    <!-- ================= KATALOG ================= -->
+
+    <section id="catalog" class="page hidden">
+
+        <div class="catalog-tools">
+
+            <select id="filter">
+                <option value="all">Semua Kategori</option>
+                <option value="Elektronik">Elektronik</option>
+                <option value="Tas">Tas</option>
+                <option value="Aksesoris">Aksesoris</option>
+            </select>
+
+            <input type="text" id="search"
+                placeholder="Cari barang...">
+
+        </div>
+
+        <div class="legend">
+            <span class="red">■ Belum Diklaim</span>
+            <span class="yellow">■ Diproses</span>
+            <span class="green">■ Selesai/Ditemukan</span>
+        </div>
+
+        <div class="products" id="products">
+
+            <div class="product" data-category="Elektronik">
+                <div class="status red-bg"></div>
+                <div class="product-image">📱</div>
+
+                <h4>iPhone 17 Pro Silver</h4>
+
+                <ul>
+                    <li>Kategori: Elektronik</li>
+                    <li>Casing Leather</li>
+                    <li>Terakhir hilang di Hall B</li>
+                </ul>
+
+                <button onclick="detail('iPhone 17 Pro Silver')">
+                    Lihat Detail
+                </button>
+            </div>
+
+
+            <div class="product" data-category="Tas">
+                <div class="status green-bg"></div>
+                <div class="product-image">👜</div>
+
+                <h4>Coach Bucket</h4>
+
+                <ul>
+                    <li>Kategori: Tas</li>
+                    <li>Ditemukan di Toilet Hall C</li>
+                </ul>
+
+                <button onclick="detail('Coach Bucket')">
+                    Lihat Detail
+                </button>
+            </div>
+
+
+            <div class="product" data-category="Aksesoris">
+                <div class="status yellow-bg"></div>
+                <div class="product-image">💍</div>
+
+                <h4>Cincin Diamond Tiffany & Co</h4>
+
+                <ul>
+                    <li>Kategori: Aksesoris</li>
+                    <li>Hilang sekitar food court</li>
+                </ul>
+
+                <button onclick="detail('Cincin Diamond Tiffany & Co')">
+                    Lihat Detail
+                </button>
+            </div>
+
+        </div>
+
+        <div class="pagination">
+            1　 2　 3　 4
+        </div>
+
+    </section>
+
+
+    <!-- ================= LAPOR BARANG ================= -->
+
+    <section id="report" class="page hidden">
+
+        <div class="form-container">
+
+            <h1>Laporkan Barang Hilang</h1>
+
+            <p>Lengkapi informasi berikut untuk membantu proses pencarian barang.</p>
+
+            <form id="reportForm">
+
+                <label>Nama Pelapor</label>
+                <input type="text" placeholder="Nama lengkap" required>
+
+                <label>Nama Barang</label>
+                <input type="text" placeholder="Nama barang yang hilang" required>
+
+                <label>Kategori Barang</label>
+                <select required>
+                    <option value="">Pilih kategori</option>
+                    <option>Elektronik</option>
+                    <option>Tas</option>
+                    <option>Aksesoris</option>
+                    <option>Lainnya</option>
+                </select>
+
+                <label>Lokasi Terakhir</label>
+                <input type="text" placeholder="Contoh: Hall B" required>
+
+                <label>Deskripsi Barang</label>
+                <textarea placeholder="Jelaskan ciri-ciri barang"></textarea>
+
+                <button type="submit" class="primary">
+                    Kirim Laporan
+                </button>
+
+            </form>
+
+        </div>
+
+    </section>
+
+
+    <!-- ================= FAQ ================= -->
+
+    <section id="faq" class="page hidden">
+
+        <div class="form-container">
+
+            <h1>Frequently Asked Questions</h1>
+
+            <details>
+                <summary>Bagaimana cara mengambil barang?</summary>
+                <p>Datang ke counter Lost and Found dan tunjukkan bukti kepemilikan.</p>
+            </details>
+
+            <details>
+                <summary>Berapa lama proses verifikasi?</summary>
+                <p>Tim FINDIT akan memeriksa laporan dan informasi barang.</p>
+            </details>
+
+            <details>
+                <summary>Di mana lokasi pengambilan barang?</summary>
+                <p>Pengambilan dilakukan di counter Lost and Found Hall A dan C.</p>
+            </details>
+
+            <details>
+                <summary>Apakah dikenakan biaya?</summary>
+                <p>Tidak ada biaya untuk pelaporan maupun pengambilan barang.</p>
+            </details>
+
+        </div>
+
+    </section>
+
+
+    <footer>
+        <p>📍 Jakarta dan Sekitarnya</p>
+        <p>Instagram: @FINDIT | lostfound@findit.com</p>
+        <small>Copyright © 2026 FINDIT. All Rights Reserved.</small>
+    </footer>
+
+</div>
+
+
+<!-- ================= ADMIN DASHBOARD ================= -->
+
+<div id="admin" class="hidden">
+
+    <aside>
+
+        <div class="logo">◉ FIND<span>IT</span></div>
+
+        <h3 class="selected">Dashboard</h3>
+        <h3>Laporan</h3>
+        <h3>Claim</h3>
+        <h3>Rekap Barang</h3>
+
+        <button onclick="closeAdmin()">Kembali ke Website</button>
+
+    </aside>
+
+
+    <main class="dashboard">
+
+        <div class="admin-top">
+            <h3>Admin</h3>
+            <span>🔔　👤</span>
+        </div>
+
+
+        <div class="dashboard-box">
+
+            <h1>Dashboard</h1>
+
+            <div class="statistics">
+
+                <div>
+                    <h4>📄 Laporan Masuk</h4>
+                    <h2>47</h2>
+                </div>
+
+                <div>
+                    <h4>🛒 Barang Dikembalikan</h4>
+                    <h2 id="returned">30</h2>
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <div class="dashboard-box">
+
+            <h2>Laporan Terbaru</h2>
+
+            <table>
+
+                <tr>
+                    <th>No</th>
+                    <th>Barang</th>
+                    <th>Status</th>
+                    <th>Aksi</th>
+                </tr>
+
+                <tr>
+                    <td>1</td>
+                    <td>iPhone 17 Pro Silver</td>
+                    <td>Hilang</td>
+                    <td><button onclick="alert('Detail laporan iPhone')">Lihat Detail</button></td>
+                </tr>
+
+                <tr>
+                    <td>2</td>
+                    <td>Cincin Diamond Tiffany & Co</td>
+                    <td>Diproses</td>
+                    <td><button onclick="alert('Detail laporan cincin')">Lihat Detail</button></td>
+                </tr>
+
+                <tr>
+                    <td>3</td>
+                    <td>Coach Bucket</td>
+                    <td>Selesai</td>
+                    <td><button onclick="alert('Detail laporan Coach Bucket')">Lihat Detail</button></td>
+                </tr>
+
+                <tr>
+                    <td>4</td>
+                    <td>Keyring 5SOS Everyone's A Star</td>
+                    <td>Selesai</td>
+                    <td><button onclick="alert('Detail laporan Keyring')">Lihat Detail</button></td>
+                </tr>
+
+                <tr>
+                    <td>5</td>
+                    <td>New York Yankees Caps</td>
+                    <td>Hilang</td>
+                    <td><button onclick="alert('Detail laporan topi')">Lihat Detail</button></td>
+                </tr>
+
+            </table>
+
+        </div>
+
+
+        <div class="dashboard-box">
+
+            <h2>Klaim Menunggu</h2>
+
+            <div class="claim">
+
+                <div>
+                    <b>Malya A. F. - Cincin Diamond Tiffany & Co</b>
+                    <p>5 April 2026 - Hall C</p>
+                </div>
+
+                <button onclick="approve(this)">Setujui</button>
+                <button class="reject" onclick="reject(this)">Tolak</button>
+
+            </div>
+
+
+            <div class="claim">
+
+                <div>
+                    <b>Fathy A. O. - Black Leather Jacket</b>
+                    <p>28 September 2026 - Hall A</p>
+                </div>
+
+                <button onclick="approve(this)">Setujui</button>
+                <button class="reject" onclick="reject(this)">Tolak</button>
+
+            </div>
+
+        </div>
+
+    </main>
+
+</div>
+
+
+<script src="script.js"></script>
+
+</body>
+</html>
